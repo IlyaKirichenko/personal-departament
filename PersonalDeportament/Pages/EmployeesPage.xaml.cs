@@ -31,18 +31,26 @@ namespace PersonalDeportament.Pages
         {
             try
             {
-                var db = new PersonalDeportamentContext(); 
+                using var db = new PersonalDeportamentContext(); 
                 EmployeesListView.ItemsSource = db.Employees.ToList();
             }
             catch (Exception ex) 
             {
-                MessageBox.Show("Ошибка загрузки сотрудников");
+                MessageBox.Show($"Ошибка загрузки сотрудников: {ex.Message}");
             }
         }
 
         private void Refresh_Click(object sender, RoutedEventArgs e)
         {
             LoadPage();
+        }
+
+        private void EmployeesListView_MouseDoubleClick(object sender, MouseButtonEventArgs e)
+        {
+            if (EmployeesListView.SelectedItem is Employee emp)
+            {
+                NavigationService.Navigate(new EmployeeDetailsPage(emp.EmployeeId));
+            }
         }
     }
 }

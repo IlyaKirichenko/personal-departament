@@ -33,32 +33,32 @@ namespace PersonalDeportament.Pages
 
         private void Deportaments_Click(object sender, RoutedEventArgs e)
         {
-
+            ContentPage.Navigate(new DeportamentsPage());
         }
 
         private void Staffing_Click(object sender, RoutedEventArgs e)
         {
-
+            ContentPage.Navigate(new StaffingPage());
         }
 
         private void Placements_Click(object sender, RoutedEventArgs e)
         {
-
+            ContentPage.Navigate(new PlacementsPage());
         }
 
         private void Orders_Click(object sender, RoutedEventArgs e)
         {
-
+            ContentPage.Navigate(new OrdersPage());
         }
 
         private void TimeSheet_Click(object sender, RoutedEventArgs e)
         {
-
+            ContentPage.Navigate(new TimeSheetPage());
         }
 
         private void Vacations_Click(object sender, RoutedEventArgs e)
         {
-
+            ContentPage.Navigate(new VacationsPage());
         }
     }
 }

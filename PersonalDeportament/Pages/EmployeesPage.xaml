@@ -6,7 +6,7 @@
       xmlns:local="clr-namespace:PersonalDeportament.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="EmployeesPage">
+      Title="Сотрудники">
 
     <Grid>
         <Grid.RowDefinitions>
@@ -19,7 +19,7 @@
             <Button Content="Обновить" Margin="10" Padding="5" Click="Refresh_Click" Width="200" HorizontalAlignment="Right"/>
         </StackPanel>
 
-        <ListView Grid.Row="1" x:Name="EmployeesListView" SelectionMode="Single" HorizontalContentAlignment="Stretch">
+        <ListView Grid.Row="1" x:Name="EmployeesListView" MouseDoubleClick="EmployeesListView_MouseDoubleClick" Margin="10" SelectionMode="Single" HorizontalContentAlignment="Stretch">
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Border BorderBrush="LightGray"
