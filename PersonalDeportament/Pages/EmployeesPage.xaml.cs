@@ -40,17 +40,17 @@ namespace PersonalDeportament.Pages
             }
         }
 
-        private void Refresh_Click(object sender, RoutedEventArgs e)
-        {
-            LoadPage();
-        }
-
         private void EmployeesListView_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
             if (EmployeesListView.SelectedItem is Employee emp)
             {
                 NavigationService.Navigate(new EmployeeDetailsPage(emp.EmployeeId));
             }
+        }
+
+        private void BtnRefresh_Click(object sender, RoutedEventArgs e)
+        {
+            LoadPage();
         }
     }
 }

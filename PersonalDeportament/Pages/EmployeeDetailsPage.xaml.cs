@@ -67,5 +67,13 @@ namespace PersonalDeportament.Pages
         {
                 NavigationService.GoBack();
         }
+
+        private void ReadOnlyList_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (sender is ListView listView && listView.SelectedItem != null)
+            {
+                listView.SelectedItem = null;
+            }
+        }
     }
 }

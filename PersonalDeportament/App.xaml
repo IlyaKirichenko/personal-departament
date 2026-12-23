@@ -4,6 +4,131 @@
              xmlns:local="clr-namespace:PersonalDeportament"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-         
+        <!-- Спокойный классический бежевый + оранжевый акцент -->
+        <SolidColorBrush x:Key="WinBeigeBrush" Color="#E6E3DC"/>
+        <SolidColorBrush x:Key="WinBeigeDarkBrush" Color="#D6D2C9"/>
+        <SolidColorBrush x:Key="WinBeigeLightBrush" Color="#F0EEE9"/>
+        <SolidColorBrush x:Key="WinWhiteBrush" Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="WinBlackBrush" Color="#141414"/>
+        <SolidColorBrush x:Key="WinOrangeBrush" Color="#D96216"/>
+        <SolidColorBrush x:Key="WinOrangeDarkBrush" Color="#B54B0B"/>
+
+        <!-- Нейтральные тени и бирюзовое выделение в ListView -->
+        <SolidColorBrush x:Key="WinShadowBrush" Color="#969187"/>
+        <SolidColorBrush x:Key="WinDarkBrush" Color="#4C4943"/>
+        <SolidColorBrush x:Key="WinHoverCardBrush" Color="#F5F4F0"/>
+        <SolidColorBrush x:Key="WinSelectedBgBrush" Color="#DDE9EC"/>
+        <SolidColorBrush x:Key="WinSelectedBorderBrush" Color="#2C5E6B"/>
+
+        <!-- Базовый текст -->
+        <Style TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Tahoma"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{StaticResource WinBlackBrush}"/>
+        </Style>
+
+        <!-- Классическая 3D-кнопка Win2000 -->
+        <Style TargetType="Button">
+            <Setter Property="FontFamily" Value="Tahoma"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Background" Value="{StaticResource WinBeigeDarkBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource WinBlackBrush}"/>
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="OuterBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{StaticResource WinBlackBrush}"
+                                BorderThickness="0,0,2,2">
+                            <Border x:Name="InnerBorder"
+                                    BorderBrush="{StaticResource WinWhiteBrush}"
+                                    BorderThickness="2,2,0,0"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter x:Name="ContentHost"
+                                                  HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"/>
+                            </Border>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="OuterBorder" Property="BorderBrush" Value="{StaticResource WinWhiteBrush}"/>
+                                <Setter TargetName="InnerBorder" Property="BorderBrush" Value="{StaticResource WinBlackBrush}"/>
+                                <Setter TargetName="ContentHost" Property="Margin" Value="1,1,-1,-1"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource WinBeigeLightBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Оранжевая акцентная 3D-кнопка (Добавить / Сохранить) -->
+        <Style x:Key="AccentButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="{StaticResource WinOrangeBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource WinWhiteBrush}"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource WinOrangeDarkBrush}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Поле ввода -->
+        <Style TargetType="TextBox">
+            <Setter Property="FontFamily" Value="Tahoma"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Background" Value="{StaticResource WinWhiteBrush}"/>
+            <Setter Property="Foreground" Value="{StaticResource WinBlackBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource WinDarkBrush}"/>
+            <Setter Property="BorderThickness" Value="2,2,1,1"/>
+            <Setter Property="Padding" Value="5,3"/>
+        </Style>
+
+        <!-- Список ListView -->
+        <Style TargetType="ListView">
+            <Setter Property="FontFamily" Value="Tahoma"/>
+            <Setter Property="Background" Value="{StaticResource WinWhiteBrush}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource WinDarkBrush}"/>
+            <Setter Property="BorderThickness" Value="2,2,1,1"/>
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+        </Style>
+
+        <!-- Карточка элемента ListView -->
+        <Style TargetType="ListViewItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListViewItem">
+                        <Border x:Name="ItemBorder"
+                                Background="{StaticResource WinWhiteBrush}"
+                                BorderBrush="{StaticResource WinShadowBrush}"
+                                BorderThickness="1">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource WinHoverCardBrush}"/>
+                                <Setter TargetName="ItemBorder" Property="BorderBrush" Value="{StaticResource WinDarkBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource WinSelectedBgBrush}"/>
+                                <Setter TargetName="ItemBorder" Property="BorderBrush" Value="{StaticResource WinSelectedBorderBrush}"/>
+                                <Setter TargetName="ItemBorder" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </Application.Resources>
 </Application>
